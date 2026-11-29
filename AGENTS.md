@@ -1,5 +1,18 @@
 # Agent Guidelines for al-folio (v1.x)
 
+## Where things are
+
+Read these in this order at the start of a session:
+
+1. This file: routing, the stop sign, commands, and the pre-PR checklist.
+2. [`SPEC.md`](SPEC.md): what the site must do and what it is not for. A draft until the maintainer confirms it.
+3. [`ARCHITECTURE.md`](ARCHITECTURE.md): file map, build and deploy, and the workflows that commit to the repo on their own. This is the root file; it is not `docs/ARCHITECTURE.md`, which is the starter's cross-plugin architecture (linked below).
+4. [`DECISIONS.md`](DECISIONS.md): the decision log, each with its reason and source. Read only the section you are touching.
+
+There is no progress file in this repo.
+
+---
+
 **This file is the authoritative entry point for coding agents working in this repo.** Read it before making any change. It is intentionally short and tool-neutral; it links to the one place each longer-form fact lives.
 
 `al-folio` v1.x is a **thin Jekyll starter, not a theme**. This repo owns starter wiring, example content, docs, and cross-plugin tests. All runtime — layouts, includes, Sass, Liquid tags, filters, feature JS — lives in versioned gems published under [`al-org-dev`](https://github.com/al-org-dev).

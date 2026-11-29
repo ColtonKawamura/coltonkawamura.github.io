@@ -1,5 +1,18 @@
 # CLAUDE.md
 
+## Where things are
+
+Read these in this order at the start of a session:
+
+1. [`AGENTS.md`](AGENTS.md): routing, the stop sign, commands, and the pre-PR checklist.
+2. [`SPEC.md`](SPEC.md): what the site must do and what it is not for. A draft until the maintainer confirms it.
+3. [`ARCHITECTURE.md`](ARCHITECTURE.md): file map, build and deploy, and the workflows that commit to the repo on their own. This is the root file; it is not `docs/ARCHITECTURE.md`, which is the starter's cross-plugin architecture (linked below).
+4. [`DECISIONS.md`](DECISIONS.md): the decision log, each with its reason and source. Read only the section you are touching.
+
+There is no progress file in this repo.
+
+---
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 @AGENTS.md
