@@ -39,13 +39,13 @@ That's why I believe well-established, maintained codebases such as [LAMMPS](htt
 
 All that being said, this is my version of Hashimoto's whiteboard defense as it applies to scientific software:
 
-> The "whiteboard defense": I should be able to pull you aside at any moment and ask you to explain any result you've published. You should be able to clearly explain how it works and defend the decisions you made with evidence. This is my benchmark for responsible AI usage.
+> The "whiteboard defense": I should be able to pull you aside at any moment and ask you to explain any result you are publishing. You should be able to clearly explain how it works and defend the decisions you made with evidence. This is my benchmark for responsible AI usage.
 >
 > I expect familiarity with every line of code that supports the results, enough that you can explain its physical relevance.
 >
 > If I ask "why did you do X instead of Y?", "what data structure did you use here and why?", or "where does this fail?" you should be able to answer confidently.
 >
-> For benchmarked prototypes, concepts, whatever: I don't care. Generate 100% of it and understand none of it. Speed over quality every time in those specific scenarios. A benchmarked prototype that produces a result you are publishing is not exempt.
+> For benchmarked prototypes, concepts, whatever: I don't care. Generate 100% of it and understand none of it. Speed over quality every time in those specific scenarios. A benchmarked prototype that produces a number you publish is not exempt.
 >
 > But if you're shipping results that will be used for publication, you can't be shipping things you don't understand at an expert level, meaning you can check the physics yourself.
 
