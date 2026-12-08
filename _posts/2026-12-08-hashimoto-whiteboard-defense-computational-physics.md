@@ -34,3 +34,7 @@ _Left: correct periodic wrap. The disk leaves through the top and re-enters at t
 Given the current end-state requirements of our field, I see a fairly narrow path for doing research with AI: using it as a tool that we cannot trust blindly. **This means we will not move as fast as industry, and that is OK.** We have to check and verify all of its work to make sure no code or math discrepancies show up as unphysical results. That doesn't mean we can't have it write code for us, but if you are the one developing the code, you had better understand the physical implications of every line that affects the physics you are claiming.
 
 That's why I believe well-established, maintained codebases such as [LAMMPS](https://www.lammps.org/) and [SoftPack](https://github.com/ColtonKawamura/SoftPack) matter. When a community agrees that a codebase or algorithm implementation is accepted, people can build on it instead of re-deriving it from scratch, and spend their effort pushing our understanding of the physical world forward. That acceptance has to be scoped, though. A code is accepted for a particular model and regime, backed by validation against a known result, not because it is popular or actively maintained. Established codes have bugs too.
+
+---
+
+_Disclaimer: The views expressed in this post are my own. They do not represent the views of my employer, my research institution, or any of their affiliates, collaborators, or sponsors._
