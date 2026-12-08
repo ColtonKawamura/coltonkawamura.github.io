@@ -45,9 +45,9 @@ All that being said, this is my version of Hashimoto's whiteboard defense as it 
 >
 > If I ask "why did you do X instead of Y?", "what data structure did you use here and why?", or "where does this fail?" you should be able to answer confidently.
 >
-> For benchmarked prototypes, concepts, whatever: I don't care. Generate 100% of it and understand none of it. Speed over quality every time in those specific scenarios.
+> For benchmarked prototypes, concepts, whatever: I don't care. Generate 100% of it and understand none of it. Speed over quality every time in those specific scenarios. A benchmarked prototype that produces a number you publish is not exempt.
 >
-> But if you're shipping results that will be used for publication, you can't be shipping things you don't understand at an expert level.
+> But if you're shipping results that will be used for publication, you can't be shipping things you don't understand at an expert level, meaning you can check the physics yourself.
 
 ---
 
