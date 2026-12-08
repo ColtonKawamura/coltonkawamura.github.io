@@ -21,6 +21,8 @@ categories: research
 
 Hashimoto's standard was written for software engineers, and it's a very useful perspective in that industry. But for software developed for research, we need to be stricter: we need to understand the physical implications of the code, and to do that, we need to read and understand the code. Reading is necessary but not enough. We also have to verify the code against analytic limits, conservation laws, and published benchmarks, because code that looks correct can still solve the wrong equations.
 
+I agree that prototyping and initial development or concept work can be fast and loose, as Hashimoto says, but our version of "prod" needs additional rigor in the implementation (algorithms, data structures, and so on) that many SaaS products can overlook or fix later.
+
 At a general level, there are two different branches of using AI for scientific research. The first says: this problem is too hard to figure out analytically, and the mechanism is not the goal, so we'll use ML to predict the answer and validate the predictions. AlphaFold is the well-known example, and it has been tested extensively against experimental structures. The second says: I want to understand the deep physical principles behind this phenomenon. This post is about the second approach.
 
 Currently, research culminates in an interaction with other people: a peer review for a journal article, a conference presentation, a PhD defense. In each of these, until this end-state changes, the expectation is that you are an expert on your topic. You should be able to defend why you chose your models, where your assumptions break down, how far your results extend, and how they relate to established results in the field. This aligns well with Hashimoto's approach.
