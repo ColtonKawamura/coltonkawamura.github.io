@@ -43,7 +43,7 @@ All that being said, this is my version of Hashimoto's whiteboard defense as it 
 >
 > I expect familiarity with every line of code that supports the results, enough that you can explain its physical relevance.
 >
-> If I ask "why did you do X instead of Y?", "what data structure did you use here and why?", or "where does this fail?" you should be able to answer confidently.
+> If I ask "why did you do X instead of Y?", "how does this line affect the physics?", or "where does this fail?" you should be able to answer confidently.
 >
 > For benchmarked prototypes, concepts, whatever: I don't care. Generate 100% of it and understand none of it. Speed over quality every time in those specific scenarios. A benchmarked prototype that produces a number you publish is not exempt.
 >
