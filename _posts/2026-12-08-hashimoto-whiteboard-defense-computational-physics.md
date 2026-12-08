@@ -29,7 +29,7 @@ However, computational physics also differs from much of software engineering in
 
 ![Left: correct periodic wrap. Right: incorrect periodic wrap, on a dark background.]({{ '/assets/img/blog/hashimoto-whiteboard-defense/periodic_side_by_side_dark.gif' | relative_url }})
 
-*Left: correct periodic wrap. The disk leaves through the top and re-enters at the bottom. Right: incorrect periodic wrap. The disk leaves through the top and re-enters from the top, where it should come back in from the bottom. This is a deliberately obvious bug chosen to make the picture clear, not a typical failure. It is a driven demo: one disk moved in a straight line through SoftPack's periodic wrap and renderer, not a full packing run.*
+_Left: correct periodic wrap. The disk leaves through the top and re-enters at the bottom. Right: incorrect periodic wrap. The disk leaves through the top and re-enters from the top, where it should come back in from the bottom. This is a deliberately obvious bug chosen to make the picture clear, not a typical failure. It is a driven demo: one disk moved in a straight line through SoftPack's periodic wrap and renderer, not a full packing run._
 
 Given the current end-state requirements of our field, I see a fairly narrow path for doing research with AI: using it as a tool that we cannot trust blindly. We have to check and verify all of its work to make sure no code or math discrepancies show up as unphysical results. That doesn't mean we can't have it write code for us, but if you are the one developing the code, you had better understand the physical implications of every line that affects the physics you are claiming.
 
