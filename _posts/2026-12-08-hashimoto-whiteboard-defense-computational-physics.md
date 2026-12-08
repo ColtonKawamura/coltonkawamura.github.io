@@ -37,6 +37,18 @@ Given the current end-state requirements of our field, I see a fairly narrow pat
 
 That's why I believe well-established, maintained codebases such as [LAMMPS](https://www.lammps.org/) and [SoftPack](https://github.com/ColtonKawamura/SoftPack) matter. When a community agrees that a codebase or algorithm implementation is accepted, people can build on it instead of re-deriving it from scratch, and spend their effort pushing our understanding of the physical world forward. That acceptance has to be scoped, though. A code is accepted for a particular model and regime, backed by validation against a known result, not because it is popular or actively maintained. Established codes have bugs too.
 
+All that being said, this is my version of Hashimoto's whiteboard defense as it applies to scientific software:
+
+> The "whiteboard defense": I should be able to pull you aside at any moment and ask you to explain any result you've published. You should be able to clearly explain how it works and defend the decisions you made. This is my benchmark for responsible AI usage.
+>
+> I expect familiarity with the code, enough that you can explain its physical relevance.
+>
+> If I ask "why did you do X instead of Y?", "what data structure did you use here and why?", or "where does this fail?" you should be able to answer confidently.
+>
+> For prototyping, concepts, whatever: I don't care. Generate 100% of it and understand none of it. Speed over quality every time in those specific scenarios.
+>
+> But if you're shipping results that will be used for publication, you can't be shipping things you don't understand at a deep level.
+
 ---
 
 _Disclaimer: The views expressed in this post are my own. They do not represent the views of my employer, my research institution, or any of their affiliates, collaborators, or sponsors._
