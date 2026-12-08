@@ -36,6 +36,12 @@ Each entry gives the decision, the reason (quoted or closely paraphrased from th
 - **Why:** "It is intentionally short and tool-neutral; it links to the one place each longer-form fact lives." (AGENTS.md:3). Commit `5678c07` (subject: "make AGENTS.md authoritative") says that "Every claim was verified against the repo, the workflows, or the installed gem before being changed."
 - **Source:** `AGENTS.md:3`; `5678c07`.
 
+### D18. The related-posts heading is a site-local include override
+
+- **Decision:** the heading of the related-posts section under each blog post reads "Other posts:". It is served by a site-local copy of the gem-owned template at `_overrides/includes/related_posts.liquid`. `_config.yml` sets `includes_dir: _overrides/includes`, so Jekyll searches that directory before the theme's includes and `_includes/` stays absent (D4 still holds).
+- **Why:** Colton asked for the text change (chat, 2026-12-08). The heading is a hard-coded string in `al_folio_core` 1.0.15, so a site-side copy is the only route short of a gem release. The documented override path is `_includes/`, which `lint:style-contract` rejects in this repo; `docs/ARCHITECTURE.md:135` records that conflict as an open maintainer decision. Consequence: `al-folio upgrade overrides audit` only scans `_includes/`, `_layouts/`, `_sass/` and `assets/`, so this override is not tracked in `.al-folio-overrides.yml`. Re-diff it against the gem when bumping `al_folio_core`. The durable fix is a configurable heading in the gem.
+- **Source:** `_config.yml` (`includes_dir`); `_overrides/includes/related_posts.liquid`; `al_folio_core-1.0.15/_includes/related_posts.liquid:9`.
+
 ## Build, deploy and tests
 
 ### D6. Docker builds to a container-local directory

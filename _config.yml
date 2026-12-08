@@ -29,6 +29,11 @@ back_to_top: true # set to false to disable the back to top button
 # Theme
 # -----------------------------------------------------------------------------
 
+# Site-level include overrides live in `_overrides/includes` instead of `_includes/`,
+# which this repo keeps free of runtime paths (`npm run lint:style-contract`).
+# See "Include overrides" in DECISIONS.md (D18).
+includes_dir: _overrides/includes
+
 # repo color theme
 repo_theme_light: default # https://github.com/stats-organization/github-stats-extended/blob/master/packages/core/src/themes/README.md
 repo_theme_dark: dark # https://github.com/stats-organization/github-stats-extended/blob/master/packages/core/src/themes/README.md
