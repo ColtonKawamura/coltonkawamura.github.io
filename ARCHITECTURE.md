@@ -14,6 +14,7 @@ Where the code and content are, what each part owns, and what writes to this rep
 | `_config.yml`                                                                   | Site settings: name, `url` (`https://coltonkawamura.github.io`), feature flags, the `plugins:` list, `theme: al_folio_core`, collections and Scholar settings.                                                      |
 | `Gemfile`, `Gemfile.lock`                                                       | Ruby gems. The `al-*` plugins are pinned in `group :al_folio_plugins`.                                                                                                                                              |
 | `_pages/`                                                                       | Standalone pages: about, cv, publications, projects, blog, news, teaching, books, repositories, plugins, 404.                                                                                                       |
+| `_overrides/includes/`                                                          | Site-local include overrides. `includes_dir` in `_config.yml` points here, so the gem-owned template is shadowed while `_includes/` stays absent (`lint:style-contract`). See D18 in [DECISIONS.md](DECISIONS.md).  |
 | `_posts/`                                                                       | Dated blog posts.                                                                                                                                                                                                   |
 | `_projects/`                                                                    | Project cards. Standalone project sites are linked from here, not built here (commit `691cda1`).                                                                                                                    |
 | `_news/`, `_teachings/`, `_books/`                                              | News items, teaching entries, and a book page.                                                                                                                                                                      |
@@ -95,10 +96,11 @@ Notes:
 ## How to add a feature
 
 1. Find the owner in the routing table in AGENTS.md (AGENTS.md:9-24). Content and data go in this repo. Runtime behavior goes in the owning gem. A feature with no owner starts as a plugin proposal issue (AGENTS.md:22).
-2. To enable a plugin or flag, change `Gemfile` and `_config.yml` together (AGENTS.md:43).
-3. To test a gem fix against this site, point the `Gemfile` at a sibling checkout, and revert the pin before committing (CLAUDE.md:48).
-4. Run `npm run lint:prettier`, `npm run lint:style-contract`, `bundle exec jekyll build --baseurl /al-folio`, and the integration scripts for the area you changed (AGENTS.md:46-72).
-5. Record the decision in `DECISIONS.md`. It stays a draft until the maintainer confirms it.
+2. For a markup change that should apply to this site only, copy the gem template to `_overrides/includes/` and keep `_includes/` absent (D18). `al-folio upgrade overrides audit` does not scan `_overrides/`, so re-diff the copy when bumping the owning gem.
+3. To enable a plugin or flag, change `Gemfile` and `_config.yml` together (AGENTS.md:43).
+4. To test a gem fix against this site, point the `Gemfile` at a sibling checkout, and revert the pin before committing (CLAUDE.md:48).
+5. Run `npm run lint:prettier`, `npm run lint:style-contract`, `bundle exec jekyll build --baseurl /al-folio`, and the integration scripts for the area you changed (AGENTS.md:46-72).
+6. Record the decision in `DECISIONS.md`. It stays a draft until the maintainer confirms it.
 
 ## Known gaps and conflicts
 
