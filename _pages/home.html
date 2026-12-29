@@ -1,0 +1,100 @@
+---
+layout: none
+title: home
+permalink: /
+description: "Colton A. Kawamura: father, husband, engineer and PhD candidate. Physics research, software projects, CV and blog."
+---
+
+{% comment %} The scene is in the ridge-walk repo and is loaded from its own Pages site (D19 in DECISIONS.md). This file is only the page underneath:
+ordinary headings and links, which is what search engines and screen readers get, and what everyone gets if the scene cannot run. {% endcomment %}
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include metadata.liquid %}
+    <meta name="theme-color" content="#0b0e1c" />
+    <link rel="canonical" href="{{ '/' | absolute_url }}" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>"
+    />
+    <style>
+      html {
+        background: #0b0e1c;
+        color: #e9edfb;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+        font:
+          16px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      a {
+        color: #ffd95a;
+      }
+      .rw-wait main {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add("rw-wait");
+      setTimeout(function () {
+        document.documentElement.classList.remove("rw-wait");
+      }, 4000);
+    </script>
+    <link rel="stylesheet" href="{{ site.url }}/ridge-walk/scene.css" />
+    <script defer src="{{ site.url }}/ridge-walk/scene.js" onerror="document.documentElement.classList.remove('rw-wait')"></script>
+  </head>
+  <body>
+    <main id="ridge-walk">
+      <h1>{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}</h1>
+      <p class="rw-sub">Father / Husband / Engineer / PhD Candidate</p>
+      <section data-desk="physics">
+        <h2>Physics desk</h2>
+        <ul>
+          <li>
+            <a href="{{ '/projects/1_project/' | relative_url }}">Proximity to Jamming</a> <span>Why sound fades the way it does in wet sand</span>
+          </li>
+          <li>
+            <a href="{{ '/blog/2026/paper-stack-trampoline/' | relative_url }}">The Paper-Stack Trampoline</a>
+            <span>How trapped air makes a stack of paper bounce</span>
+          </li>
+          <li>
+            <a href="{{ '/blog/2026/acoustic-damping-granular/' | relative_url }}">Acoustic damping, explained</a>
+            <span>The short version of the jamming paper</span>
+          </li>
+          <li><a href="https://scholar.google.com/citations?user=MWmZoaAAAAAJ">Google Scholar</a> <span>Papers and citations</span></li>
+          <li><a href="{{ '/cv/' | relative_url }}">CV</a> <span>Education, experience and awards</span></li>
+        </ul>
+      </section>
+      <section data-desk="software">
+        <h2>Software desk</h2>
+        <ul>
+          <li><a href="{{ site.url }}/lun/">lun</a> <span>Git for tasks and projects</span></li>
+          <li><a href="{{ site.url }}/whos-still-in/">Who's still in?</a> <span>Naval Academy classmates still serving, self-reported</span></li>
+          <li>
+            <a href="{{ '/blog/2026/scaling-multi-agent-systems/' | relative_url }}">Scaling multi-agent systems</a>
+            <span>From the blog</span>
+          </li>
+          <li><a href="{{ '/projects/' | relative_url }}">All projects</a> <span>Academic and personal</span></li>
+          <li><a href="{{ '/cv/' | relative_url }}">CV</a> <span>Education, experience and awards</span></li>
+        </ul>
+      </section>
+      <nav aria-label="Site">
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/projects/' | relative_url }}">Projects</a>
+        <a href="{{ '/cv/' | relative_url }}">CV</a>
+        <a href="{{ '/blog/' | relative_url }}">Blog</a>
+        <a href="{{ '/books/' | relative_url }}">Bookshelf</a>
+        <a href="https://github.com/ColtonKawamura">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=MWmZoaAAAAAJ">Google Scholar</a>
+      </nav>
+    </main>
+  </body>
+</html>

@@ -23,6 +23,7 @@ Colton Kawamura's personal website, published at `https://coltonkawamura.github.
 | R9  | A push to `main` that changes site files is built with `JEKYLL_ENV=production`, purged of unused CSS, and published to the `gh-pages` branch.                                | `deploy.yml`; CLAUDE.md:27-28                                                      | `deploy.yml` itself; `broken-links-site.yml` runs after each "Deploy site" run                       |
 | R10 | Google Scholar citation counts in `_data/citations.yml` are refreshed on a schedule, Monday, Wednesday and Friday.                                                           | `update-citations.yml` (`on:` schedule)                                            | The workflow run and its commit, "Update Google Scholar citations"                                   |
 | R11 | Gem-owned behavior is fixed in the owning gem. This repo changes wiring, content and config only.                                                                            | AGENTS.md:5, 18-22, 36                                                             | Review. No automated check is named.                                                                 |
+| R12 | The home page is the ridge walk, a moving pixel-art picture of the family. The page it replaced is at `/about/`. Without the scene the home page is a plain list of links.   | Colton, 2026-12-29 (chat): the request and his "approved" on the plan              | The ridge-walk repo's own tests. In this repo: review.                                               |
 
 ## Not goals
 
@@ -46,7 +47,7 @@ The repo's stated checklist: the "Before you open a PR" list (AGENTS.md:76-81) a
 
 - **Which baseurl is in effect.** AGENTS.md:44 says `_config.yml` sets the baseurl to `/al-folio`. `_config.yml` leaves `baseurl` blank (line 23) and sets `url` to `https://coltonkawamura.github.io` (line 22). The repo does not settle which one is served.
 - **The visual baseline.** CLAUDE.md:41 says the baseline is a `v0.16.3` worktree. `visual-regression.yml` and `test/visual/parity.spec.js` use the production deployment (commit `be00de0`). This SPEC follows the workflow; CLAUDE.md:41 is stale and was not edited here.
-- **What the site must show.** The repo states no content requirements for pages, posts or publications.
+- **What the site must show.** Apart from the home page (R12), the repo states no content requirements for pages, posts or publications.
 - **Accessibility and performance thresholds.** `axe.yml` runs only on manual dispatch, and `lighthouse_results/` is committed, but no threshold is written down.
 - **Lighthouse badges.** `lighthouse-badger.yml` checks out `master` (line 19), and this repo's branch is `main`. Whether that job runs or writes anything is UNVERIFIED.
 - **Scheduled posts.** `.github/workflows/schedule-posts.txt` is a `.txt` file, so GitHub does not run it as a workflow. The repo states no requirement for scheduled publishing.

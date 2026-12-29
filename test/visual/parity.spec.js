@@ -21,7 +21,9 @@ const routes = [
   // under the production origin, the candidate under the /al-folio subpath.
   // `live` marks routes that exist on the production baseline; flipping a route
   // to live: false excludes it from parity when it has no production counterpart.
-  { path: "/", id: "home", live: true },
+  // The home page is a moving scene from the ridge-walk repo, which has its own
+  // tests, so it is not compared here. The page it replaced is /about/.
+  { path: "/about/", id: "about", live: true },
   { path: "/projects/", id: "projects", live: true },
   // Deployed (200, styled) but not linked in the production nav; its entries
   // carry no abstracts, so it also feeds the Abs-toggle skip in
@@ -38,6 +40,10 @@ for (const theme of ["light", "dark"]) {
   for (const route of routes) {
     test(`visual parity: ${route.id} (${theme})`, async ({ page, context }, testInfo) => {
       test.skip(!route.live, "route is not deployed on the production baseline");
+      if (route.id === "about") {
+        const inProduction = await context.request.get(new URL(route.path, process.env.BASELINE_URL).toString());
+        test.skip(inProduction.status() === 404, "production has no /about/ until the ridge walk home page is deployed");
+      }
       await preparePage(page, theme);
       const ratio = await compareWithBaseline(context, page, route.path, theme);
       let threshold = testInfo.project.name === "mobile" ? 0.08 : 0.04;

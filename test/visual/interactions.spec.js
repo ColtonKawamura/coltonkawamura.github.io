@@ -38,7 +38,7 @@ test("mobile navbar can expand/collapse", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "mobile-only navigation behavior");
 
   await preparePage(page, "light");
-  await page.goto("/al-folio/", { waitUntil: "networkidle" });
+  await page.goto("/al-folio/about/", { waitUntil: "networkidle" });
 
   const toggle = page.locator(".navbar-toggler").first();
   await expect(toggle).toBeVisible();
@@ -107,7 +107,7 @@ test("navbar menu stays right-aligned on desktop pages", async ({ page }, testIn
   test.skip(testInfo.project.name === "mobile", "desktop-only alignment contract");
 
   await preparePage(page, "light");
-  await page.goto("/al-folio/", { waitUntil: "networkidle" });
+  await page.goto("/al-folio/about/", { waitUntil: "networkidle" });
   await stabilizeVisuals(page);
 
   const alignment = await page.evaluate(() => {
@@ -132,7 +132,7 @@ test("navbar search button opens modal and toggle buttons use pointer cursor", a
   test.skip(testInfo.project.name === "mobile", "navbar search/theme controls are collapsed under mobile menu");
 
   await preparePage(page, "light");
-  await page.goto("/al-folio/", { waitUntil: "networkidle" });
+  await page.goto("/al-folio/about/", { waitUntil: "networkidle" });
   await stabilizeVisuals(page);
 
   await page.evaluate(() => {
@@ -334,7 +334,7 @@ test("core pages no longer emit jQuery-style runtime errors", async ({ page }) =
   });
 
   await preparePage(page, "light");
-  const pages = ["/al-folio/", "/al-folio/projects/", "/al-folio/blog/2024/photo-gallery/", "/al-folio/blog/2023/tables/"];
+  const pages = ["/al-folio/", "/al-folio/about/", "/al-folio/projects/", "/al-folio/blog/2024/photo-gallery/", "/al-folio/blog/2023/tables/"];
 
   for (const target of pages) {
     await page.goto(target, { waitUntil: "networkidle" });

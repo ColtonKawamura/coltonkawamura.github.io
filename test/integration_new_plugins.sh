@@ -43,9 +43,10 @@ grep -q 'assets/al_rtl/css/rtl.css' "${rtl_page}" || fail "RTL post does not loa
 # /assets/ is a 404 that no unit test can see.
 [ -f "${default_site}/assets/al_rtl/css/rtl.css" ] || fail "rtl.css is referenced but not published"
 
-# An English page must be untouched.
-grep -q 'dir="rtl"' "${default_site}/index.html" && fail "home page wrongly marked RTL"
-grep -q 'assets/al_rtl/css/rtl.css' "${default_site}/index.html" && fail "home page wrongly loads the RTL stylesheet"
+# An English page must be untouched. The home page is the ridge walk scene and does not use
+# the theme, so these checks read the about page.
+grep -q 'dir="rtl"' "${default_site}/about/index.html" && fail "about page wrongly marked RTL"
+grep -q 'assets/al_rtl/css/rtl.css' "${default_site}/about/index.html" && fail "about page wrongly loads the RTL stylesheet"
 
 # --- al_marimo --------------------------------------------------------------
 
@@ -65,7 +66,7 @@ grep -q 'assets/al_marimo/css/marimo.css' "${marimo_page}" || fail "marimo post 
 grep -q 'cdn.jsdelivr.net/npm/@marimo-team' "${marimo_page}" && fail "marimo runtime is being loaded from a CDN"
 
 # A page that did not opt in must not pay for the plugin.
-grep -q 'al_marimo' "${default_site}/index.html" && fail "home page wrongly loads marimo"
+grep -q 'al_marimo' "${default_site}/about/index.html" && fail "about page wrongly loads marimo"
 
 # --- al_email_protect -------------------------------------------------------
 
@@ -83,17 +84,17 @@ protected_site="$(build protected --config "_config.yml,${override}")"
 # core's socials through the plugin needs a change in that gem; until then,
 # asserting "no mailto: anywhere" would be asserting something untrue, and
 # asserting "mailto: still present" would codify the gap as correct.
-grep -q 'assets/al_email_protect/js/email-protect.js' "${protected_site}/index.html" \
+grep -q 'assets/al_email_protect/js/email-protect.js' "${protected_site}/about/index.html" \
   || fail "email-protect runtime not loaded with protect_email on"
 [ -f "${protected_site}/assets/al_email_protect/js/email-protect.js" ] \
   || fail "email-protect runtime referenced but not published"
-grep -q 'assets/al_email_protect/css/email-protect.css' "${protected_site}/index.html" \
+grep -q 'assets/al_email_protect/css/email-protect.css' "${protected_site}/about/index.html" \
   || fail "email-protect stylesheet not loaded with protect_email on"
 [ -f "${protected_site}/assets/al_email_protect/css/email-protect.css" ] \
   || fail "email-protect stylesheet referenced but not published"
 
 # ...and with it off (the default), the plugin costs nothing.
-grep -q 'al_email_protect' "${default_site}/index.html" \
+grep -q 'al_email_protect' "${default_site}/about/index.html" \
   && fail "email-protect assets loaded while disabled"
 
 echo "new plugin integration checks passed"

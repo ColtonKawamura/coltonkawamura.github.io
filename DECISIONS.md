@@ -42,6 +42,14 @@ Each entry gives the decision, the reason (quoted or closely paraphrased from th
 - **Why:** Colton asked for the text change (chat, 2026-12-08). The heading is a hard-coded string in `al_folio_core` 1.0.15, so a site-side copy is the only route short of a gem release. The documented override path is `_includes/`, which `lint:style-contract` rejects in this repo; `docs/ARCHITECTURE.md:135` records that conflict as an open maintainer decision. Consequence: `al-folio upgrade overrides audit` only scans `_includes/`, `_layouts/`, `_sass/` and `assets/`, so this override is not tracked in `.al-folio-overrides.yml`. Re-diff it against the gem when bumping `al_folio_core`. The durable fix is a configurable heading in the gem.
 - **Source:** `_config.yml` (`includes_dir`); `_overrides/includes/related_posts.liquid`; `al_folio_core-1.0.15/_includes/related_posts.liquid:9`.
 
+### D19. The home page is a scene from its own repo; the old home page is at /about/
+
+- **Decision:** `_pages/home.html` serves `/`. It holds the headings and links as plain HTML and loads `scene.css` and `scene.js` from the `ridge-walk` repo's Pages site, on the same origin. The page that was at `/` is unchanged at `/about/` and joins the nav bar. All of it is one commit, so one `git revert` brings the old home page back.
+- **Why:** Colton asked for a moving 2D picture of his family with a physics desk and a software desk as the home page, and for a way back at any point (chat, 2026-12-29). The scene is runtime code, which D1 and D4 keep out of this repo. Consequence: a change published in `ridge-walk` is live on the home page at once, without a deploy here.
+- **Way back:** the tag `classic-source-2026-12-29` is this repo just before the change, and `classic-live-2026-12-29` is the exact pages that were live.
+- **Tests:** the checks that used the home page as an ordinary al-folio page now read `/about/`. The visual parity check skips `/about/` while production answers 404 for it, and compares it from then on.
+- **Source:** `_pages/home.html`; `_pages/about.md`; `https://github.com/ColtonKawamura/ridge-walk`.
+
 ## Build, deploy and tests
 
 ### D6. Docker builds to a container-local directory
