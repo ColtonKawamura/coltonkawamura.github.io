@@ -6,7 +6,8 @@ description: "Colton A. Kawamura: father, husband, engineer and PhD candidate. P
 ---
 
 {% comment %} The scene is in the ridge-walk repo and is loaded from its own Pages site (D19 in DECISIONS.md). This file is only the page underneath:
-ordinary headings and links, which is what search engines and screen readers get, and what everyone gets if the scene cannot run. {% endcomment %}
+ordinary headings and links, which is what search engines and screen readers get, and what everyone gets if the scene cannot run. Each bench lists the
+projects and posts that carry its tag, newest first: tag something "physics" or "software" and it appears here (D20). {% endcomment %}
 <!doctype html>
 <html lang="{{ site.lang }}">
   <head>
@@ -55,37 +56,27 @@ ordinary headings and links, which is what search engines and screen readers get
     <main id="ridge-walk">
       <h1>{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}</h1>
       <p class="rw-sub">Father / Husband / Engineer / PhD Candidate</p>
-      <section data-desk="physics">
-        <h2>Physics desk</h2>
+      {% assign benches = "physics,software" | split: "," %} {% assign kinds = "Projects,Blog posts" | split: "," %} {% for bench in benches %}
+      <section data-desk="{{ bench }}">
+        <h2>{{ bench | capitalize }}</h2>
+        {% for kind in kinds %} {% if kind == "Projects" %} {% assign items = site.projects %} {% else %} {% assign items = site.posts %} {% endif %}
+        {% assign items = items | where_exp: "item", "item.tags contains bench" | sort: "date" | reverse %} {% if items.size > 0 %}
+        <h3>{{ kind }}</h3>
         <ul>
+          {% for item in items %}
           <li>
-            <a href="{{ '/projects/1_project/' | relative_url }}">Proximity to Jamming</a> <span>Why sound fades the way it does in wet sand</span>
+            <a href="{{ item.redirect | default: item.url | relative_url }}">{{ item.title | escape }}</a>
+            <span>
+              {% if kind == "Blog posts" %}
+              <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time>
+              {% endif %} {{ item.description | escape }}
+            </span>
           </li>
-          <li>
-            <a href="{{ '/blog/2026/paper-stack-trampoline/' | relative_url }}">The Paper-Stack Trampoline</a>
-            <span>How trapped air makes a stack of paper bounce</span>
-          </li>
-          <li>
-            <a href="{{ '/blog/2026/acoustic-damping-granular/' | relative_url }}">Acoustic damping, explained</a>
-            <span>The short version of the jamming paper</span>
-          </li>
-          <li><a href="https://scholar.google.com/citations?user=MWmZoaAAAAAJ">Google Scholar</a> <span>Papers and citations</span></li>
-          <li><a href="{{ '/cv/' | relative_url }}">CV</a> <span>Education, experience and awards</span></li>
+          {% endfor %}
         </ul>
+        {% endif %} {% endfor %}
       </section>
-      <section data-desk="software">
-        <h2>Software desk</h2>
-        <ul>
-          <li><a href="{{ site.url }}/lun/">lun</a> <span>Git for tasks and projects</span></li>
-          <li><a href="{{ site.url }}/whos-still-in/">Who's still in?</a> <span>Naval Academy classmates still serving, self-reported</span></li>
-          <li>
-            <a href="{{ '/blog/2026/scaling-multi-agent-systems/' | relative_url }}">Scaling multi-agent systems</a>
-            <span>From the blog</span>
-          </li>
-          <li><a href="{{ '/projects/' | relative_url }}">All projects</a> <span>Academic and personal</span></li>
-          <li><a href="{{ '/cv/' | relative_url }}">CV</a> <span>Education, experience and awards</span></li>
-        </ul>
-      </section>
+      {% endfor %}
       <nav aria-label="Site">
         <a href="{{ '/about/' | relative_url }}">About</a>
         <a href="{{ '/projects/' | relative_url }}">Projects</a>

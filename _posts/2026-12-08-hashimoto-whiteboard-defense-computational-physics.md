@@ -3,7 +3,7 @@ layout: post
 title: "Hashimoto's Whiteboard Defense - For Computational Physics"
 date: 2026-12-08
 description: Why research software needs to be understood at the level of its physics, and why reading the code is necessary but not sufficient
-tags: computational physics AI research software verification
+tags: [physics, software, AI, simulation]
 categories: research
 ---
 

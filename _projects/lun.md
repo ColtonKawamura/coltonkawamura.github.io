@@ -4,6 +4,7 @@ title: "lun"
 description: "Git for tasks and projects: a CLI-first task tracker with a commit history for every task, a live web kanban board and phone PWA, and a full-screen TUI — all backed by one SQLite file."
 img: assets/img/lun/og-card.png
 category: personal
+tags: [software]
 importance: 1
 date: 2026-11-27
 redirect: https://coltonkawamura.github.io/lun/

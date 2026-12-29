@@ -3,7 +3,7 @@ layout: post
 title: arXiv preview of The Paper-Stack Trampoline
 date: 2026-09-29
 description: How trapped air makes a stack of paper bounce like a trampoline
-tags: impact dynamics acoustics granular materials
+tags: [physics, acoustics, impact]
 categories: research papers
 ---
 

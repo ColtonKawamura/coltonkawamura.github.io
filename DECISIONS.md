@@ -50,6 +50,13 @@ Each entry gives the decision, the reason (quoted or closely paraphrased from th
 - **Tests:** the checks that used the home page as an ordinary al-folio page now read `/about/`. The visual parity check skips `/about/` while production answers 404 for it, and compares it from then on.
 - **Source:** `_pages/home.html`; `_pages/about.md`; `https://github.com/ColtonKawamura/ridge-walk`.
 
+### D20. The benches on the home page are filled from tags
+
+- **Decision:** the tags `physics` and `software` decide what each bench on the home page lists: projects first, then blog posts, newest first. Both tags puts an item on both benches; neither keeps it off. Other tags are topics and only show on the blog. The hand-picked links that were on the benches are gone; the ones that were not projects or posts are in the row under the scene.
+- **Tags are YAML lists** (`tags: [physics, granular materials]`). They used to be plain strings, which Jekyll splits at every space, so "granular materials" was two tags with two pages.
+- **Why:** Colton asked for a Projects and a Blog posts section on each bench, by tag, and approved the tag for each item (chat, 2026-12-29). Consequence: the tag pages for the split words (such as `/blog/tag/granular/`) no longer exist.
+- **Source:** `_pages/home.html`; the `tags:` lines in `_posts/` and `_projects/`.
+
 ## Build, deploy and tests
 
 ### D6. Docker builds to a container-local directory

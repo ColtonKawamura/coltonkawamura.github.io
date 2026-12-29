@@ -3,7 +3,7 @@ layout: post
 title: arXiv preview of Proximity to Jamming Governs Acoustic Attenuation in Damped Packings
 date: 2026-08-31
 description: Proximity to jamming explains acoustic damping in granular media
-tags: acoustics granular materials physics
+tags: [physics, acoustics, granular materials, simulation]
 categories: research papers
 ---
 
