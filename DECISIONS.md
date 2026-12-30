@@ -57,6 +57,12 @@ Each entry gives the decision, the reason (quoted or closely paraphrased from th
 - **Why:** Colton asked for a Projects and a Blog posts section on each bench, by tag, and approved the tag for each item (chat, 2026-12-29). Consequence: the tag pages for the split words (such as `/blog/tag/granular/`) no longer exist.
 - **Source:** `_pages/home.html`; the `tags:` lines in `_posts/` and `_projects/`.
 
+### D21. The home page's link row is hidden in the scene; CV is a trail sign stop
+
+- **Decision:** `_pages/home.html` keeps its `<nav aria-label="Site">` row unchanged (About, Projects, CV, Blog, Bookshelf, GitHub, Google Scholar), but the scene no longer shows it: `scene.css` in `ridge-walk` visually hides `.rw-on > nav` (it stays keyboard-reachable). CV is reached on the ridge: a wooden arrow sign ("CV") beside the trail is a third stop next to the two desks, with a caption and a click that opens `/cv/` in a new tab (`ridge-walk` decision 21). Without the scene the plain page shows the row as before.
+- **Why:** Colton asked to "get rid of the menu bar except for my CV", clarified he meant the bar at the bottom of the 2D home page, and then: "make it so there is no nav bar in the 2d game homepage, but it's incorporated somewhere in the hike … like a trail post" (chat, 2026-12-29). Keeping the `<nav>` in the page lets the plain version and the scene's `LINKS` (GitHub, Scholar, CV) carry on working.
+- **Source:** `_pages/home.html`; `ridge-walk` `scene.css`, `src/ridge.js` (`CVX`, `trailSign`), `src/main.js` (`STOPS`, `CAPTIONS.cv`, `LINKS.cv`).
+
 ## Build, deploy and tests
 
 ### D6. Docker builds to a container-local directory
