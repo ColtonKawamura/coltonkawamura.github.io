@@ -89,6 +89,7 @@ Notes:
 - **Thin starter.** No layouts, includes, Sass, scripts, Tailwind or webfonts in this repo. `npm run lint:style-contract` fails CI if one appears (AGENTS.md:26-34; CLAUDE.md:36).
 - **Two lists agree.** A plugin must be in both `Gemfile` and `_config.yml`. In only one, it is inert (AGENTS.md:43).
 - **Features fail silently.** A feature renders only when its gem is loaded, its flag is on, and the page opts in. Otherwise its Liquid tag emits an empty string, with no warning (AGENTS.md:42).
+- **No bar under the scene; CV is a trail stop.** `ridge-walk`'s `scene.css` visually hides the home page's `<nav aria-label="Site">` while the scene runs (`rw-on`), and the scene draws a CV trail sign as a third stop (D21). The `<nav>` stays in `_pages/home.html` for the plain page and as the source of the GitHub, Google Scholar and CV links the scene opens in new tabs.
 - **Names.** Repo directories use hyphens (`al-folio-core`); gem and plugin ids use underscores (`al_folio_core`) (AGENTS.md:43).
 - **Docker output.** Build output goes to container-local `/tmp/_site`, not the bind-mounted `_site`, because writing `_site` back across the mount caused write deadlocks (CLAUDE.md:32).
 - **Gem pins are read from the `Gemfile`,** not from version numbers quoted in prose (CLAUDE.md:48).
